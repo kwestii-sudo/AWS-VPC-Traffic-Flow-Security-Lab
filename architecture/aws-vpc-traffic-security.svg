@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="ttl desc">
+<title id="ttl">AWS VPC Traffic Flow and Security — logical network architecture</title>
+<desc id="desc">Northern California VPC, public subnet, route table, internet gateway, subnet-level NACL, security group. Hypothetical EC2 web server, not deployed. Ohio temporary VPC and internet gateway monitored with EC2 Global View and later deleted.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#2563eb" stroke-width="1.6"/></marker></defs>
+<rect width="1200" height="690" rx="24" fill="#f8fafc"/>
+<text x="54" y="53" font-size="30" font-family="Arial,sans-serif" font-weight="700" fill="#0f172a">AWS VPC Traffic Flow &amp; Security</text>
+<text x="54" y="82" font-size="15" font-family="Arial,sans-serif" fill="#475569">Logical lab architecture  ·  Configured AWS resources and conceptual traffic path</text>
+<rect x="40" y="110" width="830" height="445" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="62" y="144" font-size="20" font-family="Arial,sans-serif" fill="#0f172a" font-weight="bold">AWS Region: us-west-1 (N. California)</text>
+<text x="62" y="174" font-size="16" font-family="Arial,sans-serif" fill="#334155">NextWork VPC · 10.0.0.0/16</text>
+<rect x="67" y="192" width="766" height="324" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="90" y="227" font-size="20" font-family="Arial,sans-serif" font-weight="bold" fill="#1d4ed8">Public 1 subnet · 10.0.0.0/24</text>
+<rect x="92" y="250" width="350" height="97" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+<text x="112" y="282" font-size="18" font-family="Arial,sans-serif" font-weight="bold" fill="#1e40af">Subnet route table</text>
+<text x="112" y="311" font-size="15" font-family="Arial,sans-serif" fill="#1e3a8a">10.0.0.0/16 → local</text>
+<text x="112" y="333" font-size="15" font-family="Arial,sans-serif" fill="#1e3a8a">0.0.0.0/0 → Internet Gateway*</text>
+<rect x="460" y="250" width="346" height="97" rx="10" fill="#fef3c7" stroke="#d97706"/>
+<text x="480" y="281" font-size="18" font-family="Arial,sans-serif" font-weight="bold" fill="#92400e">Custom Network ACL</text>
+<text x="480" y="307" font-size="15" font-family="Arial,sans-serif" fill="#92400e">Subnet-level · stateless</text>
+<text x="480" y="330" font-size="15" font-family="Arial,sans-serif" fill="#92400e">Rule 100 allows inbound traffic</text>
+<rect x="280" y="385" width="365" height="100" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+<text x="300" y="418" font-size="18" font-family="Arial,sans-serif" font-weight="bold" fill="#166534">Security group</text>
+<text x="300" y="444" font-size="15" font-family="Arial,sans-serif" fill="#166534">Resource-level · stateful</text>
+<text x="300" y="467" font-size="15" font-family="Arial,sans-serif" fill="#166534">HTTP TCP/80 from 0.0.0.0/0</text>
+<path d="M442 298 H458" stroke="#2563eb" stroke-width="2" marker-end="url(#a)"/>
+<path d="M630 347 V380" stroke="#2563eb" stroke-width="2" marker-end="url(#a)"/>
+<rect x="916" y="123" width="244" height="121" rx="12" fill="#dbeafe" stroke="#2563eb"/>
+<text x="934" y="157" font-size="19" font-family="Arial,sans-serif" font-weight="bold" fill="#1e40af">Internet Gateway</text>
+<text x="934" y="187" font-size="15" font-family="Arial,sans-serif" fill="#1e3a8a">NextWork IG</text>
+<text x="934" y="211" font-size="14" font-family="Arial,sans-serif" fill="#1e3a8a">Attached to VPC</text>
+<path d="M916 202 L840 202 L810 250" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#a)"/>
+<rect x="912" y="292" width="252" height="175" rx="12" fill="#fff7ed" stroke="#fb923c"/>
+<text x="932" y="325" font-size="18" font-family="Arial,sans-serif" font-weight="bold" fill="#9a3412">Bonus: AWS CLI + Global View</text>
+<text x="932" y="354" font-size="15" font-family="Arial,sans-serif" fill="#7c2d12">us-east-2 (Ohio)</text>
+<text x="932" y="380" font-size="14" font-family="Arial,sans-serif" fill="#7c2d12">Created temporary VPC + IGW</text>
+<text x="932" y="404" font-size="14" font-family="Arial,sans-serif" fill="#7c2d12">Inventoried multiple Regions</text>
+<text x="932" y="428" font-size="14" font-family="Arial,sans-serif" fill="#7c2d12">Verified cleanup with CLI</text>
+<rect x="55" y="575" width="1090" height="79" rx="12" fill="#e2e8f0"/>
+<text x="73" y="601" font-size="15" font-family="Arial,sans-serif" fill="#334155">* The internet route is shown in the AWS edit screen, but final saved-route verification was not captured.</text>
+<text x="73" y="628" font-size="15" font-family="Arial,sans-serif" fill="#334155">No EC2 web server or end-to-end HTTP connectivity test was included. Diagram is conceptual, not a packet capture.</text>
+</svg>

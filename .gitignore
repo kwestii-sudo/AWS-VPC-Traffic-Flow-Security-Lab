@@ -1,0 +1,13 @@
+# Local, generated, and credential-bearing files
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.env
+.env.*
+!*.example
+*.log
+.DIRTY
