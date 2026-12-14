@@ -226,6 +226,7 @@ aws-vpc-traffic-flow-security-lab/
 
 **Project status:** Completed, with captured Ohio resource cleanup.  
 **Author:** Kelvin Westbrook II  
-**Source lab:** [NextWork — VPC Traffic Flow and Security](https://learn.nextwork.org/projects/aws-networks-security)
+**Source lab:** [NextWork — VPC Traffic Flow and Security](https://learn.nextwork.org/projects/aws-networks-security)  
+**Project documentation:** [My completed NextWork — VPC Traffic Flow and Security project](https://nextwork.ai/kelvin-wii/docs/fe5ed473-5874-57e1-a58f-d9b3d652330c?s=wsctwiee)
 
 *Screenshot account identifiers have been redacted. No access keys, passwords, or live AWS credentials are included. Images document the configuration at capture time, not a live environment.*
