@@ -187,6 +187,19 @@ To avoid leaving unused regional resources, I deleted the extra lab VPCs, re-ran
 | Global View | Centralized multi-region visibility | Does not replace audit logs, GuardDuty, or continuous monitoring |
 | CLI cleanup verification | Makes teardown observable and repeatable | Filter by Region/tag/ID and inspect dependencies before deletion |
 
+## Real-world network security workflow
+
+The security lesson is to separate a potential network path from authorization of actual traffic. For an approved inbound web connection, a reviewer would check public addressing and internet-gateway routing, subnet NACL rules in both directions, the workload security group and the listening application. Stateful security-group return handling and stateless NACL return-port rules differ. These are conceptual checks; this lab did not deploy a web server or capture an end-to-end HTTP test.
+
+| Operational situation | Investigation approach |
+| --- | --- |
+| Unexpected public exposure | Review routes, public IPs, security-group sources/ports and both NACL directions |
+| Connection timeout | Establish whether a route exists before changing firewall controls; check the listener and response path |
+| Access denied in AWS console | Investigate the denied IAM API action rather than changing packet-filter rules |
+| Unexpected regional resources | Use region-specific CLI queries and tags to establish ownership before cleanup |
+
+This prepares cloud security analysts to review configuration posture, network engineers to reason about packet paths and administrators to verify inventory. The allow-all NACL is a demonstration, not a hardened production configuration.
+
 ## Skills demonstrated
 
 `Amazon VPC` · `CIDR / Subnetting` · `Internet Gateways` · `Route Tables` · `Security Groups` · `Network ACLs` · `Stateful vs. Stateless Filtering` · `IAM Troubleshooting` · `AWS CloudShell` · `AWS CLI` · `EC2 Global View` · `Multi-Region Inventory` · `Resource Cleanup`
